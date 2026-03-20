@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+	--font-sans: "DM Sans", sans-serif;
+	--font-mono: "DM Mono", monospace;
+
+	--color-bg:           #f0eff9;
+	--color-white:        #ffffff;
+	--color-ink:          #0f0f0f;
+	--color-dim:          #6b6b6b;
+	--color-muted:        #a0a0a0;
+	--color-line:         #e4e2f0;
+	--color-accent:       #6c47ff;
+	--color-accent-2:     #ede9ff;
+	--color-danger:       #e53e3e;
+	--color-success:      #38a169;
+	--color-warning:      #d97706;
+
+	--color-card:         #ffffff;
+	--color-nav:          #ffffff;
+}
+
+@layer base {
+	*, *::before, *::after { box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	body {
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		/* bottom nav clearance */
+		padding-bottom: 72px;
+	}
+	::selection { background: var(--color-accent); color: #fff; }
+	a, button { cursor: pointer; }
+}
+
+/* ── Spinner ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+	width: 26px; height: 26px;
+	border: 2.5px solid var(--color-line);
+	border-top-color: var(--color-accent);
+	border-radius: 50%;
+	animation: spin 0.65s linear infinite;
+}
+
+/* ── Page enter ── */
+@keyframes fade-up {
+	from { opacity: 0; transform: translateY(14px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.38s ease both; }
+
+/* ── Card hover lift ── */
+.card-hover {
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-hover:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(108, 71, 255, 0.1);
+}
+
+/* ── Bottom nav active dot ── */
+.nav-dot {
+	width: 4px; height: 4px;
+	border-radius: 50%;
+	background: var(--color-accent);
+	margin: 0 auto;
+}
+
+/* hide scrollbar for category pill row */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
